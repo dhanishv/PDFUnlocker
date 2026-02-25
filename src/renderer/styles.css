@@ -1,0 +1,335 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #0f0f13;
+  color: #e8e8f0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  user-select: none;
+}
+
+/* ── Header ── */
+.header {
+  padding: 18px 24px 14px;
+  border-bottom: 1px solid #1e1e2e;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-icon { font-size: 26px; }
+
+.header h1 {
+  font-size: 17px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -0.3px;
+}
+
+.header p {
+  font-size: 12px;
+  color: #666;
+  margin-top: 1px;
+}
+
+/* ── Main ── */
+.main {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ── Drop zone ── */
+.drop-zone {
+  border: 2px dashed #2a2a3e;
+  border-radius: 12px;
+  padding: 28px 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: #13131a;
+}
+
+.drop-zone:hover,
+.drop-zone.drag-over {
+  border-color: #6c5ce7;
+  background: #19192a;
+}
+
+.drop-zone .dz-icon { font-size: 32px; margin-bottom: 8px; }
+
+.drop-zone .dz-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #c0c0d8;
+}
+
+.drop-zone .dz-subtitle {
+  font-size: 12px;
+  color: #555;
+  margin-top: 4px;
+}
+
+.file-count {
+  font-size: 11px;
+  color: #6c5ce7;
+  font-weight: 600;
+  margin-top: 6px;
+}
+
+/* ── File list ── */
+.file-list { display: flex; flex-direction: column; gap: 6px; }
+
+.file-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #16161f;
+  border: 1px solid #1e1e2e;
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-size: 13px;
+  transition: border-color 0.2s;
+}
+
+.file-item--success { border-color: #00b894; }
+.file-item--error   { border-color: #e17055; }
+.file-item--not-encrypted { border-color: #fdcb6e; }
+
+.file-icon { font-size: 15px; flex-shrink: 0; }
+
+.file-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #d0d0e8;
+}
+
+.file-msg {
+  font-size: 11px;
+  color: #666;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.file-item--success .file-msg { color: #00b894; }
+.file-item--error   .file-msg { color: #e17055; }
+.file-item--not-encrypted .file-msg { color: #fdcb6e; }
+
+.remove-btn {
+  background: none;
+  border: none;
+  color: #444;
+  cursor: pointer;
+  font-size: 13px;
+  padding: 2px 4px;
+  border-radius: 4px;
+  flex-shrink: 0;
+  transition: color 0.15s;
+}
+
+.remove-btn:hover { color: #e17055; }
+
+/* ── Form ── */
+.form-section { display: flex; flex-direction: column; gap: 12px; }
+
+.form-row { display: flex; gap: 10px; }
+
+.form-group { display: flex; flex-direction: column; gap: 6px; flex: 1; }
+
+.form-group label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.input-wrap { position: relative; display: flex; }
+
+.input-wrap input[type="password"],
+.input-wrap input[type="text"] {
+  width: 100%;
+  background: #13131a;
+  border: 1px solid #2a2a3e;
+  color: #e8e8f0;
+  padding: 9px 40px 9px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.input-wrap input:focus { border-color: #6c5ce7; }
+
+.input-wrap input.shake {
+  animation: shake 0.4s ease;
+  border-color: #e17055;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+.toggle-pw {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+  line-height: 1;
+  padding: 0;
+}
+
+.dir-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #13131a;
+  border: 1px solid #2a2a3e;
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+
+.dir-label {
+  flex: 1;
+  font-size: 12px;
+  color: #555;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dir-label.has-dir { color: #a0a0c0; }
+
+/* ── Buttons ── */
+.btn {
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: none;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s, transform 0.1s;
+}
+
+.btn:hover:not(:disabled) { opacity: 0.88; }
+.btn:active:not(:disabled) { transform: scale(0.98); }
+.btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+.btn--primary { background: #6c5ce7; color: #fff; }
+.btn--secondary { background: #1e1e2e; color: #a0a0c0; }
+.btn--sm { padding: 7px 14px; font-size: 12px; }
+
+.btn-row {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+/* ── Progress ── */
+.progress-wrap { display: none; }
+
+.progress-bar-track {
+  background: #1e1e2e;
+  border-radius: 99px;
+  height: 6px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #6c5ce7, #a29bfe);
+  border-radius: 99px;
+  width: 0%;
+  transition: width 0.3s ease;
+}
+
+.progress-text {
+  font-size: 12px;
+  color: #888;
+  margin-top: 6px;
+}
+
+/* ── Summary ── */
+.summary {
+  display: none;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.summary--success { background: #0d2e26; color: #00b894; border: 1px solid #00b89430; }
+.summary--error   { background: #2e1212; color: #e17055; border: 1px solid #e1705530; }
+.summary--mixed   { background: #2e2412; color: #fdcb6e; border: 1px solid #fdcb6e30; }
+
+/* ── qpdf status (header) ── */
+.qpdf-status {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: #555;
+}
+
+.qpdf-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #00b894;
+  flex-shrink: 0;
+}
+
+/* ── qpdf missing banner ── */
+.qpdf-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: #2a1f0e;
+  border-bottom: 1px solid #fdcb6e30;
+  padding: 12px 24px;
+  font-size: 13px;
+  color: #fdcb6e;
+}
+
+.qpdf-banner__icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+
+.qpdf-banner__body { line-height: 1.5; }
+
+.qpdf-install {
+  margin-top: 6px;
+  font-size: 12px;
+  color: #a08050;
+}
+
+.qpdf-install code {
+  background: #1a1208;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: monospace;
+  color: #e8c97a;
+}
+
+.qpdf-install a {
+  color: #fdcb6e;
+  text-decoration: underline;
+  cursor: pointer;
+}

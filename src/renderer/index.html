@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self'" />
+  <title>PDF Unlocker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="header">
+    <span class="header-icon">🔓</span>
+    <div class="header-text">
+      <h1>PDF Unlocker</h1>
+      <p>Remove passwords from protected PDF files</p>
+    </div>
+    <div class="qpdf-status" id="qpdfStatus" style="display:none">
+      <span class="qpdf-dot"></span>
+      <span id="qpdfVersion"></span>
+    </div>
+  </header>
+
+  <!-- qpdf missing banner -->
+  <div class="qpdf-banner" id="qpdfBanner" style="display:none">
+    <div class="qpdf-banner__icon">⚠️</div>
+    <div class="qpdf-banner__body">
+      <strong>qpdf is not installed.</strong> This app requires qpdf to unlock PDFs.
+      <div class="qpdf-install">
+        <code>brew install qpdf</code> &nbsp;·&nbsp;
+        <code>sudo apt install qpdf</code> &nbsp;·&nbsp;
+        <a href="https://github.com/qpdf/qpdf/releases">Windows installer ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <main class="main">
+
+    <div class="drop-zone" id="dropZone">
+      <div class="dz-icon">📂</div>
+      <div class="dz-title">Click to select PDFs or drag & drop here</div>
+      <div class="dz-subtitle">Supports multiple files at once</div>
+      <div class="file-count" id="fileCount"></div>
+    </div>
+
+    <div class="file-list" id="fileList"></div>
+
+    <div class="form-section">
+      <div class="form-group">
+        <label>Output Folder</label>
+        <div class="dir-row">
+          <span class="dir-label" id="outputDirLabel">No folder selected</span>
+          <button class="btn btn--secondary btn--sm" id="outputDirBtn">Browse</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>PDF Password</label>
+        <div class="input-wrap">
+          <input type="password" id="passwordInput" placeholder="Enter the PDF password…" autocomplete="off" />
+          <button class="toggle-pw" id="togglePassword" title="Show/hide password">👁</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="progress-wrap" id="progressWrap">
+      <div class="progress-bar-track">
+        <div class="progress-bar-fill" id="progressBar"></div>
+      </div>
+      <div class="progress-text" id="progressText"></div>
+    </div>
+
+    <div class="summary" id="resultsSummary"></div>
+
+    <div class="btn-row">
+      <button class="btn btn--secondary" id="clearBtn">Clear All</button>
+      <button class="btn btn--primary" id="unlockBtn" disabled>🔓 Unlock PDFs</button>
+    </div>
+
+  </main>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
