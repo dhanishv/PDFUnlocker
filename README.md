@@ -12,6 +12,7 @@ Before running the application, ensure you have the following installed:
 
 - [Node.js](https://nodejs.org/) (v14 or later)
 - npm (comes with Node.js)
+- [qpdf](https://qpdf.sourceforge.io/) (a command-line tool for PDF processing)
 
 ## Installation
 1. Clone the repository:
